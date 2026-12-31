@@ -10,6 +10,7 @@ import { promisify } from "node:util";
 import fs from "node:fs/promises";
 import path from "node:path";
 import os from "node:os";
+import express from "express";
 
 const execFileAsync = promisify(execFile);
 const token = process.env.DISCORD_TOKEN;
@@ -30,7 +31,7 @@ const commands = [
   new SlashCommandBuilder().setName("upload").setDescription("最後に作った動画をYouTubeへ投稿（確認あり）")
 ].map(c => c.toJSON());
 
-const client = new Client({ intents: [GatewayIntentBits.Guilds] });
+const app = express();\napp.get("/healthz", (_req, res) => res.status(200).send("ok"));\napp.listen(process.env.PORT || 3000, "0.0.0.0", () => console.log("Health server ready"));\n\nconst client = new Client({ intents: [GatewayIntentBits.Guilds] });
 const lastVideos = new Map();
 const pendingUploads = new Map();
 
