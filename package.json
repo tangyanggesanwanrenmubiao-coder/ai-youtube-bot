@@ -1,0 +1,14 @@
+{
+  "name": "ai-youtube-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.19.3",
+    "googleapis": "^144.0.0",
+    "sharp": "^0.33.5"
+  }
+}
