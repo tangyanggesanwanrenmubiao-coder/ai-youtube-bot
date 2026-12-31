@@ -1,0 +1,19 @@
+services:
+  - type: worker
+    name: ai-youtube-bot
+    runtime: node
+    region: singapore
+    plan: starter
+    buildCommand: apt-get update && apt-get install -y ffmpeg fonts-noto-cjk && npm install
+    startCommand: npm start
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: DISCORD_CLIENT_ID
+        sync: false
+      - key: YOUTUBE_CLIENT_ID
+        sync: false
+      - key: YOUTUBE_CLIENT_SECRET
+        sync: false
+      - key: YOUTUBE_REFRESH_TOKEN
+        sync: false
